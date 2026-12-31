@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>気合い英語→カタカナ変換</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#ccc, #444); --sub: light-dark(#666, #aaa); }
+  body { font: 18px/1.6 "Hiragino Sans", "Noto Sans JP", sans-serif; max-width: 860px; margin: 48px auto; padding: 0 20px; }
+  h1 { font-size: 32px; line-height: 1.3; margin: 0; }
+  p { color: var(--sub); margin: 4px 0 24px; }
+  input { box-sizing: border-box; width: 100%; font: inherit; font-size: 24px; padding: 14px; border: 2px solid var(--line); border-radius: 8px; }
+  #samples { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 28px; }
+  button { font: inherit; font-size: 14px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: none; color: inherit; cursor: pointer; }
+  #out { font-size: 24px; font-weight: 600; min-height: 1.6em; padding: 12px 0; border: solid var(--line); border-width: 1px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  [role=button] { cursor: pointer; }
+  [role=button]:hover { text-decoration: underline; }
+  #foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin: 12px 0 64px; }
+  #msg { color: var(--sub); font-size: 14px; overflow-wrap: anywhere; min-width: 0; }
+  #cp { flex: none; }
+  details { color: var(--sub); font-size: 13px; }
+  a { color: inherit; }
+  pre { white-space: pre-wrap; font-size: 12px; }
+</style>
+<h1>気合い英語→カタカナ変換</h1>
+<p>424,416語の辞書と気合いで、英語をカタカナにします</p>
+<label for="in">英語</label>
+<input id="in" spellcheck="false" autocapitalize="off" autocomplete="off" autofocus>
+<div id="samples"></div>
+<div id="out"></div>
+<div id="foot"><span id="msg" role="status">辞書を展開しています…</span><button id="cp" type="button">コピー</button></div>
+<details><summary>辞書の出典</summary>
+<p>辞書データの出典: <a href="https://github.com/cmusphinx/cmudict">CMU Pronouncing Dictionary</a>（© Carnegie Mellon University）、<a href="https://www.edrdg.org/edrdg/licence.html">JMdict / JMnedict</a>（© Electronic Dictionary Research and Development Group、CC BY-SA 4.0）、<a href="https://github.com/CUNY-CL/wikipron">WikiPron</a> 経由の <a href="https://en.wiktionary.org/">Wiktionary</a>（CC BY-SA）。加工して収録したデータも CC BY-SA 4.0 で提供します。</p>
+<pre>Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+   The contents of this file are deemed to be source code.
+
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in
+   the documentation and/or other materials provided with the
+   distribution.
+
+This work was supported in part by funding from the Defense Advanced
+Research Projects Agency, the Office of Naval Research and the National
+Science Foundation of the United States of America, and by member
+companies of the Carnegie Mellon Sphinx Speech Consortium. We acknowledge
+the contributions of many volunteers to the expansion and improvement of
+this dictionary.
+
+THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY ``AS IS'' AND
+ANY EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL CARNEGIE MELLON UNIVERSITY
+NOR ITS EMPLOYEES BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+</pre></details>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
